@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentWorkProduct",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["taskId", "agentRole", "workSummary", "filesToChange", "implementationNotes", "handoffTo", "estimatedValidation"],
+  "properties": {
+    "taskId": { "type": "string", "description": "Task id from PROJECT_TODO.md" },
+    "agentRole": { "type": "string", "description": "supervisor|backend|frontend|schema|test|docs" },
+    "workSummary": { "type": "string", "description": "Short summary of what the agent implemented/drafted." },
+    "filesToChange": {
+      "type": "array",
+      "description": "Suggested file paths (glob ok) the agent intends to modify in the task branch.",
+      "items": { "type": "string" }
+    },
+    "implementationNotes": {
+      "type": "array",
+      "description": "Rationale/assumptions; include any known risks or follow-ups.",
+      "items": { "type": "string" }
+    },
+    "handoffTo": {
+      "type": "string",
+      "description": "Next role expected to pick up remaining work (e.g. validation|test|schema)."
+    },
+    "estimatedValidation": {
+      "type": "array",
+      "description": "What validations should be run for this agent output (lint/typecheck/test/build/prisma validate/etc).",
+      "items": { "type": "string" }
+    }
+  }
+}
+

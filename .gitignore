@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+
+# Build output
+dist/
+build/
+coverage/
+
+# Uploads / generated binary assets
+uploads/
+
+# Generated execution artifacts (kept for local traceability only)
+agentic/artifacts/
+
+# Cursor local state (keep rules/prompts in .cursor, but ignore volatile caches)
+.cursor/.*
+

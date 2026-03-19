@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskScope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["taskId", "taskTitle", "phase", "affectedAreas", "scope", "acceptanceCriteria", "securityNotes", "dependencies"],
+  "properties": {
+    "taskId": { "type": "string", "description": "e.g. T0100 or META-EXEC-1" },
+    "taskTitle": { "type": "string" },
+    "phase": { "type": "string", "description": "e.g. Phase 1 Foundation and Architecture" },
+    "affectedAreas": {
+      "type": "array",
+      "description": "Files/areas likely impacted; derived from Affected Areas and task keywords.",
+      "items": { "type": "string" }
+    },
+    "scope": {
+      "type": "string",
+      "description": "The Task Scope block, trimmed to the relevant subsection."
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "description": "Acceptance Criteria bullet points.",
+      "items": { "type": "string" }
+    },
+    "securityNotes": {
+      "type": "array",
+      "description": "Security/Compliance Notes bullet points.",
+      "items": { "type": "string" }
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Dependencies list from PROJECT_TODO.md.",
+      "items": { "type": "string" }
+    }
+  }
+}
+
